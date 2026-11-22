@@ -1,0 +1,526 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Contenido basado en reference/terms.docx
+// ("Política Oficial de Garantía de Servicio — Fácil lectura: aplicable a sitio web").
+
+const secciones = [
+	{ id: 'compromiso', icon: 'fa-handshake', label: 'Nuestro compromiso' },
+	{ id: 'que-garantiza', icon: 'fa-award', label: '¿Qué garantizamos?' },
+	{ id: 'cobertura', icon: 'fa-shield-alt', label: '¿Qué cubre y qué no?' },
+	{ id: 'conservar', icon: 'fa-clipboard-check', label: 'Conservar la garantía' },
+	{ id: 'exteriores', icon: 'fa-tree', label: 'Jardines y exteriores' },
+	{ id: 'actividad', icon: 'fa-bug', label: 'Actividad tras fumigar' },
+	{ id: 'solicitar', icon: 'fa-headset', label: 'Solicitar la garantía' },
+	{ id: 'reporte', icon: 'fa-search', label: 'Después de tu reporte' },
+	{ id: 'fin-garantia', icon: 'fa-hourglass-end', label: 'Al terminar la garantía' },
+];
+
+const cubre = [
+	'La plaga o plagas que contrataste.',
+	'Las áreas que <b>FUMIGAMERICA</b> inspeccionó y trató.',
+	'Una aplicación de refuerzo sin costo, cuando técnicamente proceda.',
+	'El periodo de garantía indicado en tu cotización u orden de servicio.',
+];
+
+const noCubre = [
+	'Plagas distintas a las que contrataste.',
+	'Áreas nuevas, habitaciones, bodegas, patios o espacios que no fueron tratados.',
+	'Reinfestaciones provenientes del exterior, vecinos, drenajes, registros o lotes cercanos.',
+	'Humedad, filtraciones, fugas, agua estancada o problemas estructurales.',
+	'Falta de limpieza, residuos, basura, alimentos o acumulación de materiales.',
+	'Grietas, accesos, ductos o puntos de entrada que no hayan sido corregidos.',
+	'Reparaciones, limpieza profunda, sellado de grietas o trabajos de mantenimiento.',
+	'Daños indirectos, pérdidas económicas o afectaciones a mercancía.',
+];
+
+const recomendaciones = [
+	{ icon: 'fa-broom', text: 'Mantener el inmueble limpio y ordenado.' },
+	{ icon: 'fa-trash-alt', text: 'Evitar acumulación de basura, residuos, alimentos o materiales.' },
+	{ icon: 'fa-tint-slash', text: 'Corregir humedad, fugas y agua estancada.' },
+	{ icon: 'fa-door-closed', text: 'Sellar o proteger accesos, grietas, ductos y coladeras, cuando se recomiende.' },
+	{ icon: 'fa-key', text: 'Permitir el acceso para inspección o aplicación correctiva.' },
+	{ icon: 'fa-ban', text: 'No aplicar productos por tu cuenta sin avisar a <b>FUMIGAMERICA</b>.' },
+];
+
+const datosReporte = [
+	{ icon: 'fa-user', text: 'Tu nombre.' },
+	{ icon: 'fa-map-marker-alt', text: 'Domicilio del servicio.' },
+	{ icon: 'fa-file-invoice', text: 'Número de cotización, contrato u orden de servicio.' },
+	{ icon: 'fa-calendar-alt', text: 'Fecha del último servicio.' },
+	{ icon: 'fa-bug', text: 'Plaga observada.' },
+	{ icon: 'fa-home', text: 'Área donde la detectaste.' },
+	{ icon: 'fa-calendar-check', text: 'Fecha en que la observaste nuevamente.' },
+	{ icon: 'fa-camera', text: 'Fotografías o videos, si es posible.' },
+];
+---
+
+<Layout
+	title="Términos y Condiciones | FUMIGAMERICA"
+	description="Política oficial de garantía de servicio de Fumigamerica: qué cubre, qué no cubre y cómo solicitarla."
+>
+	<header class="toxic-header">
+		<div class="container" data-aos="fade-down">
+			<h1>Términos y Condiciones</h1>
+			<p>Política oficial de garantía de servicio, explicada de forma clara y sencilla.</p>
+		</div>
+	</header>
+
+	<div class="container section-padding terms-page">
+		<div style="display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start;">
+			<aside class="sidebar-nav">
+				{secciones.map((s, i) => (
+					<a href={`#${s.id}`} class:list={['sidebar-link', { active: i === 0 }]}>
+						<i class={`fas ${s.icon}`}></i> {s.label}
+					</a>
+				))}
+			</aside>
+
+			<main class="tech-content">
+				<!-- 1. Compromiso -->
+				<article id="compromiso" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">Nuestro compromiso</h2>
+					<p class="terms-lead">En <b>FUMIGAMERICA</b> buscamos resultados efectivos y responsables. La garantía te ofrece respaldo técnico cuando corresponde, pero también establece con claridad los límites del servicio, las condiciones del inmueble y los factores externos que pueden afectar el control de plagas.</p>
+					<p>Nuestro compromiso es informarte con claridad, atender tu reporte de manera profesional y aplicar las medidas técnicas necesarias dentro del alcance contratado.</p>
+				</article>
+
+				<!-- 2. Qué garantiza / duración -->
+				<article id="que-garantiza" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Qué garantiza FUMIGAMERICA?</h2>
+					<p><b>FUMIGAMERICA</b> garantiza la calidad técnica del servicio contratado.</p>
+					<p>Si la plaga contratada vuelve a aparecer dentro del periodo de garantía y en un área que fue efectivamente tratada, FUMIGAMERICA realizará una evaluación técnica. Si el reporte es procedente, se realizará una <b>aplicación de refuerzo sin costo adicional</b>.</p>
+
+					<div class="terms-duration">
+						<div class="terms-duration-badge">
+							<span class="terms-duration-small">Hasta</span>
+							<span class="terms-duration-num">4</span>
+							<span class="terms-duration-small">meses</span>
+						</div>
+						<div>
+							<h3 class="terms-h3">¿Cuánto dura la garantía?</h3>
+							<p>La garantía puede durar hasta cuatro meses, contados a partir del <b>segundo servicio o segunda aplicación</b>.</p>
+							<p>La vigencia exacta aparece en tu cotización, contrato u orden de servicio. Si el documento indica un plazo distinto, prevalece ese plazo.</p>
+						</div>
+					</div>
+				</article>
+
+				<!-- 3. Cobertura -->
+				<article id="cobertura" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Qué cubre y qué no cubre la garantía?</h2>
+					<div class="terms-coverage">
+						<div class="terms-card terms-card--yes">
+							<h3 class="terms-card-title"><i class="fas fa-check-circle"></i> La garantía cubre</h3>
+							<ul class="terms-list">
+								{cubre.map((t) => <li><i class="fas fa-check"></i><span set:html={t} /></li>)}
+							</ul>
+						</div>
+						<div class="terms-card terms-card--no">
+							<h3 class="terms-card-title"><i class="fas fa-times-circle"></i> La garantía no cubre</h3>
+							<ul class="terms-list">
+								{noCubre.map((t) => <li><i class="fas fa-times"></i><span set:html={t} /></li>)}
+							</ul>
+						</div>
+					</div>
+				</article>
+
+				<!-- 4. Conservar -->
+				<article id="conservar" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Qué debo hacer para conservar la garantía?</h2>
+					<p>Debes seguir las recomendaciones que te indique <b>FUMIGAMERICA</b>, especialmente:</p>
+					<div class="terms-grid">
+						{recomendaciones.map((r) => (
+							<div class="terms-tile">
+								<i class={`fas ${r.icon}`}></i>
+								<span set:html={r.text} />
+							</div>
+						))}
+					</div>
+				</article>
+
+				<!-- 5. Exteriores -->
+				<article id="exteriores" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Los jardines y áreas exteriores tienen garantía?</h2>
+					<div class="terms-callout terms-callout--warn">
+						<i class="fas fa-exclamation-triangle"></i>
+						<p><b>No.</b> Las áreas exteriores, jardines, patios, azoteas, cocheras abiertas, fachadas y terrenos no cuentan con garantía, salvo que se indique expresamente en tu cotización o contrato.</p>
+					</div>
+					<p>En exteriores, el servicio busca reducir y controlar las plagas, pero no puede garantizar que no ingresen nuevas plagas después del tratamiento.</p>
+				</article>
+
+				<!-- 6. Actividad posterior -->
+				<article id="actividad" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Puede haber más actividad después de fumigar?</h2>
+					<div class="terms-callout terms-callout--info">
+						<i class="fas fa-info-circle"></i>
+						<p><b>Sí.</b> En algunos casos, durante los primeros días puede observarse mayor actividad de plagas porque salen de sus refugios o se movilizan.</p>
+					</div>
+					<p>Esto no significa necesariamente que el tratamiento haya fallado. Si observas actividad, evita aplicar productos por tu cuenta y comunícate con <b>FUMIGAMERICA</b>.</p>
+				</article>
+
+				<!-- 7. Solicitar -->
+				<article id="solicitar" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Cómo solicito la garantía?</h2>
+					<p>Si la plaga contratada vuelve a aparecer, <b>repórtalo antes de que termine la garantía</b>. Proporciona:</p>
+					<ul class="terms-checklist">
+						{datosReporte.map((d) => (
+							<li><i class={`fas ${d.icon}`}></i><span>{d.text}</span></li>
+						))}
+					</ul>
+					<a href="https://wa.me/523337787896" target="_blank" rel="noopener noreferrer" class="terms-wa-btn">
+						<i class="fab fa-whatsapp"></i> Reportar por WhatsApp
+					</a>
+				</article>
+
+				<!-- 8. Después del reporte -->
+				<article id="reporte" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Qué pasa después de mi reporte?</h2>
+					<ol class="terms-steps">
+						<li>
+							<span class="terms-step-num">1</span>
+							<p><b>FUMIGAMERICA</b> revisará tu reporte y realizará una evaluación técnica.</p>
+						</li>
+						<li>
+							<span class="terms-step-num">2</span>
+							<p>Si el reporte es procedente, se realizará una aplicación de refuerzo sin costo en la zona afectada o en el área técnicamente necesaria.</p>
+						</li>
+					</ol>
+					<div class="terms-callout terms-callout--info">
+						<i class="fas fa-info-circle"></i>
+						<p>La aplicación de refuerzo <b>no reinicia ni extiende</b> la garantía original.</p>
+					</div>
+				</article>
+
+				<!-- 9. Fin de garantía -->
+				<article id="fin-garantia" class="terms-article" data-aos="fade-up">
+					<h2 class="terms-h2">¿Qué pasa cuando termina la garantía?</h2>
+					<p>Después de que termina la garantía, cualquier visita, inspección o aplicación adicional se considera un <b>nuevo servicio</b> y puede tener costo adicional.</p>
+					<p>El costo se informará antes de realizar el servicio y dependerá de la plaga, la superficie, el nivel de infestación y las condiciones del inmueble.</p>
+				</article>
+
+				<div class="terms-disclaimer" data-aos="fade-up">
+					<i class="fas fa-file-signature"></i>
+					<p>Servicio con garantía limitada, sujeta al alcance contratado, al cumplimiento de las recomendaciones técnicas y a las condiciones establecidas en la cotización, contrato y orden de servicio.</p>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<script is:inline>
+		// Resalta en el menú lateral la sección que se está viendo.
+		(function () {
+			const links = document.querySelectorAll('.sidebar-link');
+			const sections = document.querySelectorAll('main article[id]');
+			const update = () => {
+				let current = sections.length ? sections[0].id : '';
+				sections.forEach((section) => {
+					if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) current = section.id;
+				});
+				links.forEach((link) => {
+					link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+				});
+			};
+			window.addEventListener('scroll', update, { passive: true });
+			update();
+		})();
+	</script>
+</Layout>
+
+<style>
+	/* ---------- Base de la página ---------- */
+	.terms-page {
+		--terms-heading: var(--secondary);
+		--terms-surface: var(--bg-light);
+		--terms-muted-border: rgba(0, 0, 0, 0.06);
+		--terms-yes-bg: rgba(33, 136, 56, 0.07);
+		--terms-no-bg: rgba(214, 48, 49, 0.06);
+		--terms-info-bg: rgba(0, 51, 102, 0.06);
+		--terms-warn-bg: rgba(212, 175, 55, 0.12);
+		color: var(--text-dark);
+	}
+
+	:global(body.dark-mode) .terms-page {
+		--terms-heading: #8ab4f8;
+		--terms-surface: var(--bg-gray);
+		--terms-muted-border: rgba(255, 255, 255, 0.08);
+		--terms-yes-bg: rgba(39, 174, 96, 0.12);
+		--terms-no-bg: rgba(214, 48, 49, 0.12);
+		--terms-info-bg: rgba(138, 180, 248, 0.1);
+		--terms-warn-bg: rgba(212, 175, 55, 0.14);
+	}
+
+	.terms-article {
+		width: 100%;
+		margin-bottom: 64px;
+		scroll-margin-top: 130px;
+	}
+
+	.terms-article p {
+		line-height: 1.75;
+		margin-bottom: 15px;
+	}
+
+	.terms-h2 {
+		font-family: 'Montserrat', sans-serif;
+		color: var(--terms-heading);
+		margin-bottom: 22px;
+		border-bottom: 2px solid var(--primary);
+		padding-bottom: 10px;
+		font-size: 1.6rem;
+		line-height: 1.3;
+	}
+
+	.terms-h3 {
+		font-family: 'Montserrat', sans-serif;
+		color: var(--terms-heading);
+		font-size: 1.15rem;
+		margin-bottom: 10px;
+	}
+
+	.terms-lead {
+		font-size: 1.08rem;
+	}
+
+	/* ---------- Duración ---------- */
+	.terms-duration {
+		display: flex;
+		gap: 28px;
+		align-items: center;
+		margin-top: 28px;
+		padding: 28px;
+		background: var(--terms-surface);
+		border-radius: 20px;
+		box-shadow: var(--card-shadow);
+		border: 1px solid var(--terms-muted-border);
+	}
+
+	.terms-duration p:last-child { margin-bottom: 0; }
+
+	.terms-duration-badge {
+		flex-shrink: 0;
+		width: 120px;
+		height: 120px;
+		border-radius: 50%;
+		background: linear-gradient(135deg, var(--primary) 0%, #166b2a 100%);
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		font-family: 'Montserrat', sans-serif;
+		box-shadow: 0 10px 25px rgba(33, 136, 56, 0.3);
+	}
+
+	.terms-duration-num {
+		font-size: 2.8rem;
+		font-weight: 900;
+		line-height: 1;
+	}
+
+	.terms-duration-small {
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+
+	/* ---------- Cubre / No cubre ---------- */
+	.terms-coverage {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+		align-items: start;
+	}
+
+	.terms-card {
+		border-radius: 20px;
+		padding: 26px;
+		border-top: 5px solid;
+		box-shadow: var(--card-shadow);
+	}
+
+	.terms-card--yes { background: var(--terms-yes-bg); border-top-color: var(--primary); }
+	.terms-card--no { background: var(--terms-no-bg); border-top-color: var(--accent-red); }
+
+	.terms-card-title {
+		font-family: 'Montserrat', sans-serif;
+		font-size: 1.1rem;
+		margin-bottom: 16px;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.terms-card--yes .terms-card-title { color: var(--primary); }
+	.terms-card--no .terms-card-title { color: var(--accent-red); }
+
+	.terms-list {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.terms-list li {
+		display: flex;
+		gap: 12px;
+		line-height: 1.55;
+	}
+
+	.terms-list li i {
+		margin-top: 5px;
+		flex-shrink: 0;
+		font-size: 0.85rem;
+	}
+
+	.terms-card--yes .terms-list i { color: var(--primary); }
+	.terms-card--no .terms-list i { color: var(--accent-red); }
+
+	/* ---------- Recomendaciones ---------- */
+	.terms-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+		gap: 16px;
+		margin-top: 8px;
+	}
+
+	.terms-tile {
+		display: flex;
+		gap: 14px;
+		align-items: flex-start;
+		padding: 18px;
+		background: var(--terms-surface);
+		border-radius: 16px;
+		border-left: 4px solid var(--primary);
+		box-shadow: var(--shadow);
+		line-height: 1.55;
+	}
+
+	.terms-tile i {
+		color: var(--primary);
+		font-size: 1.2rem;
+		margin-top: 2px;
+		width: 22px;
+		text-align: center;
+		flex-shrink: 0;
+	}
+
+	/* ---------- Avisos ---------- */
+	.terms-callout {
+		display: flex;
+		gap: 16px;
+		align-items: flex-start;
+		padding: 18px 22px;
+		border-radius: 14px;
+		margin-bottom: 18px;
+	}
+
+	.terms-callout p { margin-bottom: 0 !important; }
+	.terms-callout i { font-size: 1.3rem; margin-top: 3px; flex-shrink: 0; }
+
+	.terms-callout--info { background: var(--terms-info-bg); border-left: 5px solid var(--terms-heading); }
+	.terms-callout--info i { color: var(--terms-heading); }
+	.terms-callout--warn { background: var(--terms-warn-bg); border-left: 5px solid var(--gold); }
+	.terms-callout--warn i { color: var(--gold); }
+
+	/* ---------- Datos para el reporte ---------- */
+	.terms-checklist {
+		list-style: none;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px 24px;
+		padding: 24px;
+		margin-bottom: 24px;
+		background: var(--terms-surface);
+		border-radius: 20px;
+		box-shadow: var(--card-shadow);
+		border: 1px solid var(--terms-muted-border);
+	}
+
+	.terms-checklist li {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+		line-height: 1.5;
+	}
+
+	.terms-checklist i {
+		color: var(--primary);
+		width: 20px;
+		text-align: center;
+		margin-top: 3px;
+		flex-shrink: 0;
+	}
+
+	.terms-wa-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 13px 26px;
+		background: var(--whatsapp);
+		color: #fff;
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 700;
+		border-radius: 50px;
+		text-decoration: none;
+		box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+		transition: var(--transition);
+	}
+
+	.terms-wa-btn:hover { transform: translateY(-2px); }
+	.terms-wa-btn i { font-size: 1.3rem; }
+
+	/* ---------- Pasos ---------- */
+	.terms-steps {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-bottom: 20px;
+	}
+
+	.terms-steps li {
+		display: flex;
+		gap: 18px;
+		align-items: flex-start;
+	}
+
+	.terms-steps p { margin: 6px 0 0 !important; }
+
+	.terms-step-num {
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: var(--primary);
+		color: #fff;
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 900;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	/* ---------- Nota final ---------- */
+	.terms-disclaimer {
+		width: 100%;
+		display: flex;
+		gap: 18px;
+		align-items: center;
+		padding: 24px 28px;
+		border-radius: 20px;
+		background: linear-gradient(135deg, var(--secondary) 0%, #001f3f 100%);
+		color: #fff;
+	}
+
+	.terms-disclaimer i { font-size: 1.8rem; color: var(--primary); flex-shrink: 0; }
+	.terms-disclaimer p { font-weight: 600; line-height: 1.6; margin: 0; }
+
+	/* ---------- Responsivo ---------- */
+	@media (max-width: 768px) {
+		.terms-h2 { font-size: 1.35rem; }
+		.terms-coverage,
+		.terms-checklist { grid-template-columns: 1fr; }
+		.terms-duration { flex-direction: column; text-align: center; padding: 24px 20px; }
+		.terms-disclaimer { flex-direction: column; text-align: center; }
+	}
+</style>

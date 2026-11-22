@@ -1,0 +1,48 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'FUMIGAMERICA | Control de Plagas Líder en Guadalajara',
+	description = 'Expertos en control de plagas con más de 40 años de experiencia en la ZMG. Certificados por COFEPRIS.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64" />
+		<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+		<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+		<link rel="stylesheet" href="/css/style.css" />
+		<link rel="stylesheet" href="/css/custom.css" />
+	</head>
+	<body class="light-mode">
+		<script is:inline>
+			// Aplica el modo nocturno antes de pintar la página (evita el destello blanco al navegar).
+			try {
+				if (localStorage.getItem('fumigaTheme') === 'dark') document.body.classList.add('dark-mode');
+			} catch (e) {}
+		</script>
+		<Navbar />
+		<slot />
+		<Footer />
+
+		<script is:inline src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+		<script is:inline src="/js/script.js"></script>
+	</body>
+</html>

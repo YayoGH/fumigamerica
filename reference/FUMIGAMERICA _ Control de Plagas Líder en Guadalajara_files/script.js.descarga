@@ -1,0 +1,266 @@
+// ============================================================
+// 1. INICIALIZAR ANIMACIONES AOS
+// ============================================================
+AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 120
+});
+
+// ============================================================
+// 2. SISTEMA DE MODO NOCTURNO E INTERCAMBIO DE LOGO
+// ============================================================
+const themeBtn = document.getElementById('themeBtn');
+const body = document.body;
+const navLogo = document.getElementById('navLogo');
+
+const logoOriginal = "img/Logo-Fumigamerica-BN.png";
+const logoNocturno = "img/Logo-Fumigamerica.png";
+
+if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        
+        const icon = themeBtn.querySelector('i');
+        if (isDark) {
+            if (icon) icon.classList.replace('fa-moon', 'fa-sun');
+            if (navLogo) navLogo.src = logoNocturno;
+        } else {
+            if (icon) icon.classList.replace('fa-sun', 'fa-moon');
+            if (navLogo) navLogo.src = logoOriginal;
+        }
+        
+        localStorage.setItem('fumigaTheme', isDark ? 'dark' : 'light');
+    });
+}
+
+// Persistencia del tema al recargar
+window.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('fumigaTheme');
+    if (savedTheme === 'dark') {
+        body.classList.add('dark-mode');
+        if (navLogo) navLogo.src = logoNocturno;
+        const icon = themeBtn ? themeBtn.querySelector('i') : null;
+        if (icon) icon.classList.replace('fa-moon', 'fa-sun');
+    }
+});
+
+// ============================================================
+// 3. MENÚ RESPONSIVE (MOBILE TOGGLE) - CORREGIDO
+// ============================================================
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const navContainer = document.getElementById('navContainer');
+
+if (mobileMenuBtn && navContainer) {
+    mobileMenuBtn.addEventListener('click', () => {
+        navContainer.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (navContainer.classList.contains('active')) {
+            icon.classList.replace('fa-bars', 'fa-times');
+        } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+        }
+    });
+
+    // CORRECCIÓN: Ahora cierra el contenedor global al dar clic en un enlace
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navContainer.classList.remove('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) icon.classList.replace('fa-times', 'fa-bars');
+        });
+    });
+}
+
+// ============================================================
+// 4. EFECTO DE NAVBAR AL HACER SCROLL
+// ============================================================
+window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('mainNav');
+    if (navbar) {
+        if (window.scrollY > 80) {
+            navbar.style.padding = "10px 0";
+            navbar.style.background = "var(--nav-bg)";
+        } else {
+            navbar.style.padding = "18px 0";
+            navbar.style.background = "var(--nav-bg)";
+        }
+    }
+});
+
+// ============================================================
+// 5. VALIDACIÓN Y ENVÍO SIMULADO A WHATSAPP
+// ============================================================
+const form = document.getElementById('fumigaForm');
+if (form) {
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputs = form.querySelectorAll('input, select, textarea');
+        let message = "Hola Fumigamerica! Deseo una cotización: \n";
+        
+        inputs.forEach(input => {
+            if(input.value) {
+                message += `${input.placeholder || 'Opción'}: ${input.value} \n`;
+            }
+        });
+        
+        const encodedMsg = encodeURIComponent(message);
+        window.open(`https://wa.me/3337787896?text=${encodedMsg}`, '_blank');
+    });
+}
+
+// ============================================================
+// 6. SMOOTH SCROLL PARA ENLACES INTERNOS (EXCLUYE PÁGINAS EXTERNAS)
+// ============================================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        let targetId = this.getAttribute('href');
+        
+        // Si por alguna razón el href no empieza con # o está vacío, no hace nada
+        if (!targetId.startsWith('#')) return;
+        
+        e.preventDefault();
+        
+        // Corrección por si acaso queda algún rastro del botón viejo
+        if (targetId === '#soluciones') targetId = '#servicios';
+        
+        const target = document.querySelector(targetId);
+        if (target) {
+            window.scrollTo({
+                top: target.offsetTop - 90,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// ============================================================
+// 7. INTERACCIÓN TOUCH PARA FLIP CARDS EN MÓVIL - ¡UNIFICADO!
+// ============================================================
+document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', function() {
+        this.classList.toggle('flipped');
+    });
+});
+// ============================================================
+// 8. ESTRELLAS DE CALIFICACIÓN - VALIDACIÓN ANTES DE CALIFICAR
+// ============================================================
+document.addEventListener("DOMContentLoaded", function() {
+    const estrellasBotones = document.querySelectorAll('.btn-estrella');
+    const comentarioInput = document.getElementById('comentarioBuzon');
+
+    estrellasBotones.forEach(boton => {
+        boton.addEventListener('click', function(event) {
+            // Validar si el área de texto está vacía o solo contiene espacios
+            if (!comentarioInput.value.trim()) {
+                // Detener el envío automático del formulario
+                event.preventDefault(); 
+                
+                // Mostrar alerta de advertencia y enfocar el campo
+                alert("Por favor, escribe primero tu opinión en el Buzón de Quejas y Sugerencias antes de calificar el servicio.");
+                comentarioInput.focus();
+            }
+        });
+    });
+});
+// ============================================================
+// 9. FORMULARIO DE COTIZACIÓN - ENVÍO SIMULADO A WHATSAPP CON VALIDACIÓN
+// ============================================================
+document.addEventListener("DOMContentLoaded", function() {
+    const formCotizacion = document.getElementById('formCotizacion');
+
+    if (formCotizacion) {
+        formCotizacion.addEventListener('submit', function(event) {
+            // Detener el envío por defecto para procesarlo con JS
+            event.preventDefault(); 
+
+            // Capturar los valores ingresados por el usuario
+            const nombre = document.getElementById('cotizacionNombre').value.trim();
+            const telefonoCliente = document.getElementById('cotizacionTel').value.trim();
+            const plaga = document.getElementById('cotizacionPlaga').value;
+            const comentarios = document.getElementById('cotizacionMensaje').value.trim();
+
+            // Número de WhatsApp de la empresa (Formato internacional sin espacios ni signos +)
+            const numeroEmpresa = "523337787896"; 
+
+            // Estructurar el mensaje con saltos de línea legibles (%0A significa enter en URLs)
+            let mensajeWhatsApp = `¡Hola, Fumigamerica! %0A`;
+            mensajeWhatsApp += `Me gustaría solicitar una *Cotización Sin Compromiso* desde el sitio web.%0A%0A`;
+            mensajeWhatsApp += `*Mis Datos:*%0A`;
+            mensajeWhatsApp += `• *Nombre:* ${nombre}%0A`;
+            mensajeWhatsApp += `• *Teléfono de contacto:* ${telefonoCliente}%0A%0A`;
+            mensajeWhatsApp += `*Detalles del Servicio:*%0A`;
+            mensajeWhatsApp += `• *Tipo de plaga:* ${plaga}%0A`;
+            
+            // Agregar los comentarios/dimensiones solo si el usuario escribió algo
+            if (comentarios !== "") {
+                mensajeWhatsApp += `• *Información del espacio / Comentarios:* ${comentarios}%0A`;
+            } else {
+                mensajeWhatsApp += `• *Información del espacio:* No especificado.%0A`;
+            }
+
+            // Construir la URL final de la API de WhatsApp
+            const urlFinal = `https://wa.me/${numeroEmpresa}?text=${mensajeWhatsApp}`;
+
+            // Abrir en una pestaña nueva si es escritorio o directo en la app si es móvil
+            window.open(urlFinal, '_blank');
+        });
+    }
+});
+// ============================================================
+// X. SISTEMA DE ACORDEÓN PARA PREGUNTAS FRECUENTES (FAQ)
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const currentItem = question.parentElement;
+            const currentAnswer = currentItem.querySelector('.faq-answer');
+            const isActive = currentItem.classList.contains('active');
+
+            // Cierra todos los demás elementos abiertos (opcional, para comportamiento de acordeón único)
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== currentItem) {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-answer').style.maxHeight = null;
+                }
+            });
+
+            // Alternar el estado del elemento actual
+            if (isActive) {
+                currentItem.classList.remove('active');
+                currentAnswer.style.maxHeight = null;
+            } else {
+                currentItem.classList.add('active');
+                // Asigna dinámicamente el scrollHeight para que la transición CSS funcione perfectamente
+                currentAnswer.style.maxHeight = currentAnswer.scrollHeight + "px";
+            }
+        });
+    });
+});
+// ============================================================
+// SISTEMA DE DESLIZAMIENTO DINÁMICO PARA EL ASIDE (ESCRITORIO)
+// ============================================================
+window.addEventListener('scroll', () => {
+    // Solo ejecuta la lógica de desplazamiento si la pantalla es de escritorio
+    if (window.innerWidth > 1100) {
+        const sidebar = document.querySelector('.sidebar-nav');
+        
+        if (sidebar) {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Punto de inicio del deslizamiento (ajustado para que libre el header/navbar)
+            const puntoInicio = 180; 
+            
+            if (scrollTop > puntoInicio) {
+                // Desplaza el aside hacia abajo conforme se hace scroll
+                sidebar.style.top = (scrollTop - puntoInicio + 40) + 'px';
+            } else {
+                // Regresa a su posición natural inicial si está arriba
+                sidebar.style.top = '0px';
+            }
+        }
+    }
+});

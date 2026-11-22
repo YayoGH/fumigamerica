@@ -1,0 +1,39 @@
+---
+// En la página de inicio los anclajes son "#seccion" (scroll suave vía script.js);
+// en otras páginas apuntan a "/#seccion".
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = path === '/';
+const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+
+---
+
+<nav class="navbar" id="mainNav">
+	<div class="container nav-wrapper">
+		<a href="/" class="logo-brand" aria-label="Fumigamerica - Inicio">
+			<img src="/img/logo-bn-256.png" alt="Fumigamerica" id="navLogo" class="logo-img" width="256" height="256" />
+			<span class="logo-text"><span>F</span>UMIGAMERICA</span>
+		</a>
+
+		<button class="menu-toggle" id="mobileMenuBtn" aria-label="Abrir menú">
+			<i class="fas fa-bars"></i>
+		</button>
+
+		<div class="nav-container" id="navContainer">
+			<ul class="nav-links">
+				<li><a href={anchor('inicio')}>Inicio</a></li>
+				<li><a href="/nosotros" class:list={[{ active: path === '/nosotros' }]}>Nosotros</a></li>
+				<li><a href={anchor('servicios')}>Servicios</a></li>
+				<li><a href="/insectos" class:list={[{ active: path === '/insectos' }]}>Insectos</a></li>
+				<li><a href="/faq" class:list={[{ active: path === '/faq' }]}>FAQ</a></li>
+				<li><a href="/terminos" class:list={[{ active: path === '/terminos' }]}>Términos y Condiciones</a></li>
+				<li><a href={anchor('contacto')} class="btn-nav-cta">Cotizar</a></li>
+			</ul>
+
+			<div class="nav-controls">
+				<button id="themeBtn" class="theme-toggle" aria-label="Cambiar Modo">
+					<i class="fas fa-moon"></i>
+				</button>
+			</div>
+		</div>
+	</div>
+</nav>

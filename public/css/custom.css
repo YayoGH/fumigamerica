@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Ajustes sobre style.css (sitio original). Mantener aquí los cambios nuevos.
+   ========================================================================== */
+
+/* 1. Logo más grande + texto FUMIGAMERICA en la barra de navegación */
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 85px;
+}
+
+.logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    color: var(--secondary);
+    line-height: 1;
+}
+
+.logo-text span {
+    color: var(--primary);
+}
+
+body.dark-mode .logo-text {
+    color: var(--text-light);
+}
+
+@media (max-width: 1200px) {
+    .logo-img { height: 70px; }
+    .logo-text { font-size: 1.3rem; }
+}
+
+@media (max-width: 576px) {
+    .logo-img { height: 58px; }
+    .logo-text { font-size: 1.05rem; }
+}
+
+/* 3. Página "Insectos": menú lateral fijo (no se desliza al hacer scroll)
+   - overflow-x: hidden en html/body convertía a body en contenedor de scroll
+     y rompía position: sticky; "clip" recorta igual sin ese efecto.
+   - Se eliminó de script.js el código que movía el menú con "top". */
+html, body {
+    overflow-x: clip !important;
+}
+
+@media (min-width: 1101px) {
+    .sidebar-nav {
+        position: sticky !important;
+        top: 140px !important;           /* debajo de la barra de navegación fija */
+        transition: none !important;
+        max-height: calc(100vh - 160px);
+        overflow-y: auto;                /* por si la pantalla es baja */
+        padding: 4px 4px 12px 0;         /* deja ver la sombra de los enlaces */
+    }
+}
+
+/* 2. Página "Nosotros": separar el contenido de la barra fija */
+.page-offset {
+    padding-top: 170px;
+}
+
+@media (max-width: 576px) {
+    .page-offset { padding-top: 130px; }
+}
+
+/* 4. El logo optimizado declara width/height (evita saltos de diseño); el ancho se ajusta a la altura */
+.logo-img {
+    width: auto;
+}
+
+/* 5. Enlaces a secciones (/#contacto, /terminos#cobertura...) no quedan tapados por la barra fija */
+html {
+    scroll-padding-top: 110px;
+}
+
+/* 6. Modo nocturno: el azul corporativo (#003366) es ilegible sobre fondo oscuro */
+body.dark-mode .blue-text,
+body.dark-mode .nav-links a:hover,
+body.dark-mode .nav-links a.active,
+body.dark-mode [style*="color: var(--secondary)"] {
+    color: #8ab4f8 !important;
+}
