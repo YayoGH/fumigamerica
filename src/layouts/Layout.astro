@@ -18,6 +18,8 @@ const {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- Propuesta no oficial: no debe competir en buscadores con el sitio del negocio. -->
+		<meta name="robots" content="noindex, nofollow" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64" />
@@ -41,6 +43,10 @@ const {
 		<Navbar />
 		<slot />
 		<Footer />
+		<aside class="aviso-propuesta" aria-label="Aviso">
+			<strong>Propuesta no oficial.</strong> Este no es el sitio de Fumigamerica.{' '}
+			<a href="https://fumigamerica.com.mx/">Ir al sitio oficial</a>
+		</aside>
 
 		<script is:inline src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 		<script is:inline src="/js/script.js"></script>

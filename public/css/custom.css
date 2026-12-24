@@ -86,3 +86,34 @@ body.dark-mode .nav-links a.active,
 body.dark-mode [style*="color: var(--secondary)"] {
     color: #8ab4f8 !important;
 }
+
+/* 7. Aviso de propuesta no oficial, siempre visible al pie de la ventana */
+.aviso-propuesta {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 2100;
+    padding: 9px 20px;
+    background: #ffb224;
+    color: #0d2529;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.aviso-propuesta a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+body {
+    padding-bottom: 40px;
+}
+
+.whatsapp-bubble-wrapper {
+    bottom: 60px;
+}
+
+@media (max-width: 576px) {
+    body { padding-bottom: 60px; }
+    .whatsapp-bubble-wrapper { bottom: 76px; }
+}
