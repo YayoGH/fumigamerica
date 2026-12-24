@@ -144,9 +144,6 @@ document.addEventListener("DOMContentLoaded", function() {
             const plaga = document.getElementById('cotizacionPlaga').value;
             const comentarios = document.getElementById('cotizacionMensaje').value.trim();
 
-            // Número de WhatsApp de la empresa (Formato internacional sin espacios ni signos +)
-            const numeroEmpresa = "523337787896"; 
-
             // Estructurar el mensaje con saltos de línea legibles
             let mensajeWhatsApp = `¡Hola, Fumigamerica!
 `;
@@ -175,7 +172,8 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             // Construir la URL final (encodeURIComponent evita que "&", "#" o "?" corten el mensaje)
-            const urlFinal = `https://wa.me/${numeroEmpresa}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+            // Sin número: es una demo y no debe escribir al negocio. WhatsApp pide elegir un contacto.
+            const urlFinal = `https://wa.me/?text=${encodeURIComponent(mensajeWhatsApp)}`;
 
             // Abrir en una pestaña nueva si es escritorio o directo en la app si es móvil
             window.open(urlFinal, '_blank');

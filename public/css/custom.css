@@ -109,11 +109,6 @@ body {
     padding-bottom: 40px;
 }
 
-.whatsapp-bubble-wrapper {
-    bottom: 60px;
-}
-
 @media (max-width: 576px) {
     body { padding-bottom: 60px; }
-    .whatsapp-bubble-wrapper { bottom: 76px; }
 }
