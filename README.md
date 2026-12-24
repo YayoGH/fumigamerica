@@ -1,43 +1,37 @@
-# Astro Starter Kit: Minimal
+# FumigAmérica: propuesta de sitio en Astro
+
+> **Propuesta no oficial.** No es el sitio del negocio ni llegó a presentarse. El sitio oficial es [fumigamerica.com.mx](https://fumigamerica.com.mx/). El nombre, el logo y los textos pertenecen a FumigAmérica.
+
+Migración a [Astro](https://astro.build) del sitio de un negocio de control de plagas de Guadalajara. Demo: [fumigamerica.vercel.app](https://fumigamerica.vercel.app).
+
+## Qué cambió
+
+- **Componentes:** el menú, el pie y la estructura común se escriben una sola vez.
+- **Logo:** la versión en blanco y negro pasó de 372 KB a 7 KB y declara su tamaño.
+- **Modo nocturno:** se aplica antes de pintar la página, sin destello blanco, y el azul se lee sobre fondo oscuro.
+- **Cotización por WhatsApp:** el mensaje se codifica completo, así un «&» o un «#» no lo corta.
+- **Contenido:** «Nosotros» tiene página propia y la portada muestra menos etiquetas.
+- **Animaciones:** si la librería externa no carga, el contenido sigue visible.
+
+## Créditos
+
+- **Rebranding de la marca:** [Ariana](https://www.behance.net/michistuffmx), diseñadora gráfica de FumigAmérica. Las decisiones de diseño del sitio se tomaron con ella.
+- **Desarrollo:** [Yael Ochoa](https://github.com/YayoGH), con ayuda de agentes de IA.
+
+`public/css/style.css` es la hoja de estilos del sitio anterior. Los ajustes propios están en `public/css/custom.css`.
+
+## Uso
+
+Requiere Node.js 22.23.4 o posterior.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Pendiente
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Una versión del logo para fondos oscuros.
+- Servir iconos, fuentes y animaciones desde el propio sitio.
+- Reemplazar por partes la hoja de estilos heredada.
